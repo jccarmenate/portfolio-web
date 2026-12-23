@@ -42,9 +42,9 @@ export const principles: Principle[] = [
       en: 'I measure, I don’t guess',
     },
     body: {
-      es: 'Tech RAG incluye un arnés de evaluación con Precision@k, MAP, MRR y nDCG sobre qrels propios congelados (15 consultas, corpus de 22 documentos), independiente del corpus vivo. En Population Simulation la vectorización con NumPy se midió antes y después: entre 2 y 6 veces más rápida con paso mensual.',
-      en: 'Tech RAG ships an evaluation harness with Precision@k, MAP, MRR and nDCG against frozen custom qrels (15 queries, a 22-document corpus), independent of the live corpus. In Population Simulation the NumPy vectorization was measured before and after: 2–6× faster at monthly steps.',
+      es: 'Tech RAG incluye un arnés de evaluación con Precision@k, MAP, MRR y nDCG sobre qrels propios congelados (15 consultas, corpus de 22 documentos), independiente del corpus vivo. En Population Simulation la vectorización con NumPy se midió antes y después: entre 2 y 6 veces más rápida con paso mensual. En Relay la convergencia no se supone: tests de propiedades la comprueban.',
+      en: 'Tech RAG ships an evaluation harness with Precision@k, MAP, MRR and nDCG against frozen custom qrels (15 queries, a 22-document corpus), independent of the live corpus. In Population Simulation the NumPy vectorization was measured before and after: 2–6× faster at monthly steps. In Relay convergence is not assumed: property tests check it.',
     },
-    evidence: ['tech-rag', 'population-simulation'],
+    evidence: ['tech-rag', 'relay', 'population-simulation'],
   },
 ];

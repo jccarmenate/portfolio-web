@@ -37,7 +37,7 @@ export const profile: Profile = {
     },
     {
       category: { es: 'Backend', en: 'Backend' },
-      items: ['FastAPI', 'Express', 'SQLAlchemy', 'Prisma', 'PostgreSQL', 'SQLite', 'REST APIs', 'WebSockets'],
+      items: ['FastAPI', 'Express', 'SQLAlchemy', 'Prisma', 'PostgreSQL', 'SQLite', 'REST APIs', 'WebSockets', 'Cloudflare Workers', 'CRDTs (Yjs)'],
     },
     {
       category: { es: 'Lenguajes de programación', en: 'Programming languages' },
@@ -45,7 +45,7 @@ export const profile: Profile = {
     },
     {
       category: { es: 'Herramientas', en: 'Tools' },
-      items: ['Docker', 'Git', 'GitHub Actions', 'Linux', 'pytest', 'Vitest'],
+      items: ['Docker', 'Git', 'GitHub Actions', 'Linux', 'pytest', 'Vitest', 'Playwright'],
     },
     {
       category: { es: 'Sistemas y redes', en: 'Systems & networks' },
@@ -53,7 +53,7 @@ export const profile: Profile = {
     },
     {
       category: { es: 'Frontend', en: 'Frontend' },
-      items: ['React', 'Vite', 'Flutter/Dart'],
+      items: ['React', 'Next.js', 'Vite', 'Flutter/Dart'],
     },
   ],
   languages: {

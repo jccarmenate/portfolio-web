@@ -23,8 +23,9 @@ Tailwind CSS.
   diagramas. Los proyectos destacados van en formato ancho; el resto pasa a
   filas con miniatura en móvil.
 - **Casos de estudio** — `/proyectos/<slug>/` y `/en/projects/<slug>/` para
-  los tres proyectos destacados: problema, arquitectura, decisiones clave,
-  validación y galería, todo sacado de los README de los repos.
+  los proyectos destacados y DocDrift: problema, arquitectura, decisiones
+  clave, validación y (cuando hay capturas) galería, todo sacado de los README
+  de los repos.
 - **Ventana de código en el hero** — escribe extractos cortos copiados
   literalmente del código de los proyectos (con archivo y rango de líneas) y
   enlaza cada uno a su proyecto. El primer fragmento se renderiza

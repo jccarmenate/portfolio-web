@@ -21,8 +21,9 @@ Tailwind CSS.
   architecture notes, clearly labelled as diagrams. Featured projects get a
   wide layout; the rest collapse to thumbnail rows on phones.
 - **Case studies** — `/proyectos/<slug>/` and `/en/projects/<slug>/` for the
-  three featured projects: problem, architecture, key decisions, validation
-  and a gallery, all sourced from the repos' READMEs.
+  the featured projects and DocDrift: problem, architecture, key decisions,
+  validation and (where there are screenshots) a gallery, all sourced from the
+  repos' READMEs.
 - **Hero code window** — types out short excerpts copied verbatim from the
   projects' own source (file and line range shown) and links each one to its
   project. The first snippet is server-rendered; typing

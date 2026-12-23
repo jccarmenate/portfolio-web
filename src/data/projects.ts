@@ -20,6 +20,12 @@ import techRagAnswer from '../assets/projects/gallery/tech-rag-answer.png';
 import guildworkProjectDetail from '../assets/projects/gallery/guildwork-project-detail.png';
 import guildworkTeam from '../assets/projects/gallery/guildwork-team.png';
 import guildworkAnalytics from '../assets/projects/gallery/guildwork-analytics.png';
+import relayCover from '../assets/projects/relay.png';
+import relayCollab from '../assets/projects/gallery/relay-collab.png';
+import relayGraph from '../assets/projects/gallery/relay-graph.png';
+import relaySheet from '../assets/projects/gallery/relay-sheet.png';
+import relayCalendar from '../assets/projects/gallery/relay-calendar.png';
+import docdriftDiagram from '../assets/diagrams/docdrift.svg';
 
 /**
  * What the preview window shows. Screenshots are real captures from each
@@ -184,6 +190,141 @@ export const projects: Project[] = [
           caption: {
             es: 'El reviewer diagnostica el fallo, backend_coder reescribe los archivos y el sandbox confirma: tests superados y build correcto.',
             en: 'The reviewer diagnoses the failure, backend_coder rewrites the files, and the sandbox confirms: tests passed, build OK.',
+          },
+        },
+      ],
+    },
+  },
+  {
+    slug: 'relay',
+    title: 'Relay',
+    repo: 'jccarmenate/live-cooperating-dashboard',
+    featured: true,
+    summary: {
+      es: 'Pizarra colaborativa en tiempo real sobre CRDTs y Durable Objects: tablero, hojas, grafos y calendario.',
+      en: 'Real-time collaborative whiteboard on CRDTs and Durable Objects: boards, sheets, graphs and calendars.',
+    },
+    highlights: {
+      es: [
+        'Convergencia probada con tests basados en propiedades: tres réplicas, comandos concurrentes en desorden, mismo estado.',
+        'Sin cuentas: enlaces con clave HMAC de edición o lectura, validada en el servidor.',
+        '1.000+ tests unitarios y de integración y 66 escenarios Playwright con varios navegadores.',
+      ],
+      en: [
+        'Convergence tested with property-based tests: three replicas, concurrent commands in random order, same state.',
+        'No accounts: room links carry an HMAC edit or view key, enforced on the server.',
+        '1,000+ unit and integration tests and 66 multi-browser Playwright scenarios.',
+      ],
+    },
+    stack: ['TypeScript', 'Yjs', 'Cloudflare Workers', 'Next.js', 'Playwright'],
+    cover: {
+      kind: 'screenshot',
+      src: relayCover,
+      alt: {
+        es: 'Pizarra de Relay con una retrospectiva de sprint, notas adhesivas y el cursor de otro usuario en vivo.',
+        en: "Relay board with a sprint retrospective, sticky notes and another user's live cursor.",
+      },
+    },
+    caseStudy: {
+      description: {
+        es: 'Relay: pizarra colaborativa en tiempo real con CRDTs sobre Cloudflare Durable Objects, convergencia probada con tests de propiedades y 66 escenarios Playwright.',
+        en: 'Relay: a real-time collaborative whiteboard with CRDTs on Cloudflare Durable Objects, convergence proven by property tests and 66 Playwright scenarios.',
+      },
+      problem: {
+        es: 'Varias personas editando el mismo lienzo a la vez, sin crear cuentas, sin que las ediciones concurrentes se pisen y sin que un cliente hostil pueda estropear la sala. Además tenía que caber en planes gratuitos, sin tarjeta.',
+        en: 'Several people editing the same canvas at once, with no accounts, without concurrent edits clobbering each other and without a hostile client being able to wreck the room. It also had to fit in free plans, with no credit card.',
+      },
+      architecture: {
+        es: 'El documento es un CRDT (Yjs) y todo lo demás es una función pura de él. Un paquete central independiente de la plataforma contiene el esquema, los comandos, la máquina de estados de las herramientas, las fórmulas, los algoritmos de grafos y el calendario. Un Worker de Cloudflare comprueba la clave y enruta a un Durable Object por sala, que sincroniza por WebSocket y guarda el estado en SQLite. El cliente Next.js renderiza en un SVG propio y conserva una copia en IndexedDB.',
+        en: 'The document is a CRDT (Yjs) and everything else is a pure function of it. A platform-neutral core package holds the schema, commands, tool state machine, formulas, graph algorithms and calendar. A Cloudflare Worker checks the key and routes to one Durable Object per room, which syncs over WebSocket and persists to SQLite. The Next.js client renders with a hand-written SVG renderer and keeps a copy in IndexedDB.',
+      },
+      decisions: [
+        {
+          title: { es: 'Una sola vía de escritura', en: 'A single write path' },
+          body: {
+            es: 'Cada cambio es un comando tipado dentro de una transacción Yjs con un origen. Se prueba sin React y decide qué alcanza el deshacer, que es por usuario.',
+            en: 'Every change is a typed command inside a Yjs transaction tagged with an origin. It is testable without React and decides exactly what per-user undo can reach.',
+          },
+        },
+        {
+          title: { es: 'Normalizar al leer', en: 'Normalize on read' },
+          body: {
+            es: 'Conectores huérfanos, padres borrados o empates de orden se resuelven al leer el documento, así que ninguna réplica tiene que reparar nada.',
+            en: 'Orphaned connectors, deleted parents and ordering ties are resolved when the document is read, so no replica ever has to repair anything.',
+          },
+        },
+        {
+          title: { es: 'Desconfiar del cliente', en: 'Distrust the client' },
+          body: {
+            es: 'La sala inspecciona cada mensaje antes de aplicarlo: la presencia pertenece a la conexión que la reclamó, hay límites de tamaño y un token bucket por conexión.',
+            en: 'The room inspects every frame before applying it: presence belongs to the connection that claimed it, with size caps and a per-connection token bucket.',
+          },
+        },
+        {
+          title: { es: 'Hibernar sin perder la presencia', en: 'Hibernate without losing presence' },
+          body: {
+            es: 'La sala se duerme cuando nadie habla y se reconstruye desde lo que cada WebSocket lleva adjunto, así que una sala inactiva no consume cuota.',
+            en: 'The room sleeps when nobody speaks and rebuilds from what each WebSocket carries as an attachment, so an idle room uses no quota.',
+          },
+        },
+      ],
+      validation: {
+        es: [
+          '1.000+ tests unitarios, de propiedades y de integración; los del servidor corren contra wrangler dev real.',
+          'Convergencia con fast-check sobre tres réplicas; la CI nocturna ejecuta 10.000 casos.',
+          '66 escenarios Playwright con navegadores independientes, incluidos móvil táctil y tablet.',
+          'El despliegue está preparado (cabeceras, páginas de error y guía) pero aún sin publicar.',
+        ],
+        en: [
+          '1,000+ unit, property and integration tests; the server ones run against a real wrangler dev.',
+          'fast-check convergence tests over three replicas; the nightly CI run executes 10,000 cases.',
+          '66 Playwright scenarios with independent browsers, including touch phone and tablet.',
+          'Deployment is prepared (headers, error pages and guide) but not published yet.',
+        ],
+      },
+      gallery: [
+        {
+          src: relayCollab,
+          alt: {
+            es: 'Dos vistas de la misma sala de Relay, cada una con el cursor de la otra persona.',
+            en: "Two views of the same Relay room, each showing the other person's cursor.",
+          },
+          caption: {
+            es: 'Dos usuarios anónimos en la misma sala: notas y cursores se sincronizan en vivo.',
+            en: 'Two anonymous users in one room: notes and cursors sync live.',
+          },
+        },
+        {
+          src: relaySheet,
+          alt: {
+            es: 'Página de hoja de cálculo compartida vista por dos usuarios, con el rango seleccionado del otro marcado.',
+            en: "A shared spreadsheet page seen by two users, with the peer's selected range outlined.",
+          },
+          caption: {
+            es: 'Hojas de cálculo con motor de fórmulas propio; se ve qué celda tiene seleccionada cada persona.',
+            en: 'Spreadsheet pages with a hand-written formula engine; you see which cell each person has selected.',
+          },
+        },
+        {
+          src: relayGraph,
+          alt: {
+            es: 'Grafo de tres nodos con el panel de algoritmos y la ruta más corta A → B → C de coste 5.',
+            en: 'A three-node graph with the algorithms panel and the shortest path A → B → C, cost 5.',
+          },
+          caption: {
+            es: 'La ruta más corta (Dijkstra) se pinta solo para quien la ejecuta: el resultado no se sincroniza.',
+            en: 'The shortest path (Dijkstra) is drawn only for whoever ran it: the result is never synced.',
+          },
+        },
+        {
+          src: relayCalendar,
+          alt: {
+            es: 'Calendario compartido: el editor de un evento semanal a las 09:00 y la vista mensual de otra persona.',
+            en: "A shared calendar: the editor for a weekly 09:00 event and another person's month view.",
+          },
+          caption: {
+            es: 'Un standup semanal a las 09:00 en Madrid aparece a las 03:00 en La Habana, con confirmaciones en vivo.',
+            en: 'A weekly 09:00 standup in Madrid shows at 03:00 in Havana, with live RSVPs.',
           },
         },
       ],
@@ -460,6 +601,90 @@ export const projects: Project[] = [
           },
         },
       ],
+    },
+  },
+  {
+    slug: 'docdrift',
+    title: 'DocDrift',
+    repo: 'jccarmenate/DocDrift',
+    summary: {
+      es: 'Detecta la documentación que un cambio de código acaba de romper: determinista, sin LLM.',
+      en: 'Finds the documentation a code change just made wrong: deterministic, with no LLM.',
+    },
+    stack: ['Python', 'tree-sitter', 'GitHub Actions'],
+    cover: {
+      kind: 'diagram',
+      src: docdriftDiagram,
+      alt: {
+        es: 'Diagrama de DocDrift: las afirmaciones del Markdown y los símbolos del código se comparan en BASE y HEAD.',
+        en: 'DocDrift diagram: claims in Markdown and code symbols are compared at BASE and HEAD.',
+      },
+    },
+    caseStudy: {
+      description: {
+        es: 'DocDrift: herramienta de CI que detecta documentación rota por un cambio de código, de forma determinista, con tree-sitter y sin LLM.',
+        en: 'DocDrift: a CI tool that finds documentation broken by a code change, deterministically, with tree-sitter and no LLM.',
+      },
+      problem: {
+        es: 'El código cambia y la documentación se queda atrás sin que nadie lo note. Preguntarle a un modelo de lenguaje «¿este doc sigue siendo correcto?» no es reproducible; DocDrift trata la documentación como afirmaciones comprobables sobre el código: que una función existe, que acepta un argumento, que un import de un ejemplo sigue resolviendo.',
+        en: 'Code changes and the docs fall behind unnoticed. Asking a language model "does this doc still look accurate?" is not reproducible; DocDrift treats documentation as checkable claims about code: that a function exists, that it takes an argument, that an example\'s import still resolves.',
+      },
+      architecture: {
+        es: 'Indexa con tree-sitter las funciones, clases y métodos de Python en dos revisiones, extrae del Markdown las menciones y bloques de ejemplo, y resuelve cada una como correcta, rota o no verificable. La comparación entre BASE y HEAD decide qué rompió este cambio. Se ejecuta por línea de comandos, sin clave de API ni red.',
+        en: 'It indexes Python functions, classes and methods at two revisions with tree-sitter, extracts mentions and example blocks from Markdown, and resolves each one as ok, broken or unresolvable. Comparing BASE and HEAD decides what this change broke. It runs from the command line, with no API key and no network.',
+      },
+      diagram: {
+        src: docdriftDiagram,
+        alt: {
+          es: 'Markdown y código Python alimentan el resolver, que clasifica cada afirmación según su estado en BASE y HEAD.',
+          en: 'Markdown and Python code feed the resolver, which classifies each claim by its state at BASE and HEAD.',
+        },
+      },
+      decisions: [
+        {
+          title: { es: 'Determinista, sin LLM', en: 'Deterministic, no LLM' },
+          body: {
+            es: 'La misma entrada da siempre el mismo resultado, sin coste y sin depender de un proveedor.',
+            en: 'The same input always gives the same result, at no cost and with no provider to depend on.',
+          },
+        },
+        {
+          title: { es: 'Tres estados, no dos', en: 'Three states, not two' },
+          body: {
+            es: 'Una mención a una librería externa no está rota: es no verificable. Sin ese tercer estado, cada llamada a la librería estándar parecería un símbolo borrado.',
+            en: 'A mention of a third-party library is not broken: it is unresolvable. Without that third state, every standard-library call would look like a deleted symbol.',
+          },
+        },
+        {
+          title: { es: 'Solo bloquea lo que tú rompes', en: 'Block only what you broke' },
+          body: {
+            es: 'La deuda anterior se lista aparte y no hace fallar la build; así sirve en un repositorio con años de documentación atrasada.',
+            en: 'Pre-existing debt is listed separately and never fails the build, so it works on a repository with years of stale docs.',
+          },
+        },
+        {
+          title: { es: 'Tres códigos de salida', en: 'Three exit codes' },
+          body: {
+            es: '0 sin roturas nuevas, 1 rotura introducida, 2 no se pudo ejecutar: un fallo de la herramienta nunca parece un hallazgo.',
+            en: '0 nothing new broke, 1 breakage introduced, 2 it could not run: a crash never looks like a finding.',
+          },
+        },
+      ],
+      validation: {
+        es: [
+          '100+ tests en pytest y CI en GitHub Actions.',
+          'Probado sobre Tech RAG (20 commits): sus 10 hallazgos resultaron falsos positivos de una clase ya identificada (nombres sueltos que nunca fueron funciones); antes eran 16.',
+          'Por eso la comprobación sobre sus propios pull requests es informativa y no bloquea hasta que exista un archivo de exclusiones.',
+          'Límites actuales: solo código Python y documentación Markdown.',
+        ],
+        en: [
+          '100+ pytest tests and GitHub Actions CI.',
+          'Run against Tech RAG (20 commits): its 10 findings were all false positives of one identified class (bare names that were never functions), down from 16.',
+          'So the check on its own pull requests is advisory, not blocking, until a suppression file exists.',
+          'Current limits: Python code and Markdown docs only.',
+        ],
+      },
+      gallery: [],
     },
   },
   {

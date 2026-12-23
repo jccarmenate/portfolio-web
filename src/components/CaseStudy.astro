@@ -22,7 +22,7 @@ const sections = [
   { id: 'architecture', label: dict.project.architecture },
   { id: 'decisions', label: dict.project.decisions },
   { id: 'validation', label: dict.project.validation },
-  { id: 'gallery', label: dict.project.gallery },
+  ...(study.gallery.length ? [{ id: 'gallery', label: dict.project.gallery }] : []),
 ];
 const heading = 'scroll-mt-24 text-title text-ink';
 const number = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
@@ -177,6 +177,7 @@ const number = (id: string) => String(sections.findIndex((s) => s.id === id) + 1
         </ul>
       </section>
 
+      {study.gallery.length > 0 && (
       <section aria-labelledby="gallery">
         <p class="font-mono text-eyebrow text-accent-ink" aria-hidden="true">{number('gallery')}</p>
         <h2 id="gallery" class={heading}>{dict.project.gallery}</h2>
@@ -203,6 +204,7 @@ const number = (id: string) => String(sections.findIndex((s) => s.id === id) + 1
           ))}
         </div>
       </section>
+      )}
 
       <a
         href={paths.project(next.slug)[lang]}

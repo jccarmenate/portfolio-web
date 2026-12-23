@@ -30,7 +30,7 @@ export const services: Service[] = [
       es: 'Aplicaciones web completas, desde el diseño de la base de datos y la API hasta un frontend funcional.',
       en: 'Complete web applications, from database and API design through to a working frontend.',
     },
-    evidence: ['guildwork', 'multiagent-code-generator'],
+    evidence: ['relay', 'guildwork', 'multiagent-code-generator'],
   },
   {
     title: { es: 'Sistemas y redes', en: 'Systems & Networking' },

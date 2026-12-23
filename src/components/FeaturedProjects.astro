@@ -10,10 +10,10 @@ interface Props {
   lang: Lang;
 }
 
-/** Home preview: one wide featured project, the other two as cards. */
+/** Home preview: two wide featured projects, the other two as cards. */
 const { lang } = Astro.props;
 const dict = t(lang);
-const [lead, ...rest] = featuredProjects;
+const [first, second, ...rest] = featuredProjects;
 const seeAll = fmt(dict.sections.seeAll, { n: projects.length });
 ---
 <section id="projects" aria-labelledby="projects-title" class="container-page py-20 md:py-28">
@@ -29,7 +29,8 @@ const seeAll = fmt(dict.sections.seeAll, { n: projects.length });
   </SectionHeading>
 
   <div class="grid grid-cols-1 gap-6">
-    <ProjectFeatured project={lead} lang={lang} />
+    <ProjectFeatured project={first} lang={lang} />
+    <ProjectFeatured project={second} lang={lang} reverse />
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       {rest.map((project) => <ProjectCard project={project} lang={lang} />)}
     </div>
